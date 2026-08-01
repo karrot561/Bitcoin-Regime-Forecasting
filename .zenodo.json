@@ -1,0 +1,21 @@
+{
+  "title": "Bitcoin Regime Forecasting",
+  "description": "Code, frozen configurations, reproducibility documentation, and archived outputs accompanying the study Evaluating the Incremental Predictive Value of Latent Regime Probabilities for Bitcoin Directional Forecasting.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Lee, Jian",
+      "affiliation": "The Harbour School"
+    }
+  ],
+  "keywords": [
+    "Bitcoin",
+    "cryptocurrency forecasting",
+    "hidden Markov model",
+    "regime switching",
+    "machine learning",
+    "time-series evaluation"
+  ]
+}

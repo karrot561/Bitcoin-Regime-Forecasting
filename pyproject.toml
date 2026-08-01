@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "btc-regime-research"
+version = "1.1.0"
+description = "Chronological evaluation of latent regime features for Bitcoin direction forecasting"
+requires-python = ">=3.11,<3.14"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Jian Lee"}]
+
+dependencies = [
+  "numpy>=2.2,<3",
+  "pandas>=2.2,<3",
+  "scipy>=1.13,<2",
+  "scikit-learn>=1.8,<2",
+  "pyarrow>=16,<30",
+  "requests>=2.32,<3",
+  "PyYAML>=6,<7",
+  "matplotlib>=3.9,<4",
+  "lightgbm>=4.5,<5",
+  "torch>=2.5,<3",
+  "tqdm>=4.66,<5",
+  "psutil>=6,<8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10", "jupyterlab>=4,<5", "ipykernel>=6,<7", "nbformat>=5,<6"]
+
+[project.scripts]
+btc-regime = "btc_regime.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["slow: end-to-end tests that take longer than unit tests"]

@@ -1,0 +1,163 @@
+project_root: ..
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  cache_dir: data/cache
+  results_dir: results/quick_live
+seeds:
+  global: 20260714
+  lstm:
+  - 101
+  - 211
+  - 307
+  - 401
+  - 503
+data:
+  symbol: BTCUSDT
+  source_interval: 5m
+  start: '2020-01-01 00:00:00+00:00'
+  end: '2026-06-30 23:59:59+00:00'
+  min_five_minute_rows: 46
+  verify_checksums: true
+  allow_rest_fallback: true
+  timeout_seconds: 60
+  retries: 5
+macro:
+  series:
+  - VIXCLS
+  - SP500
+  - DTWEXBGS
+  - DGS2
+  - DGS10
+  strict_vintage: true
+features:
+  include_macro_prediction: true
+  regime_columns: null
+  transition_columns: null
+validation:
+  supervised_start: '2021-01-01 00:00:00+00:00'
+  development_start: '2023-01-01 00:00:00+00:00'
+  development_end: '2025-06-30 23:59:59+00:00'
+  holdout_start: '2025-07-01 00:00:00+00:00'
+  holdout_end: '2026-06-30 23:59:59+00:00'
+  inner_quarters: 3
+  run_locked_holdout: false
+  holdout_unlock_phrase: I_HAVE_FROZEN_THE_DESIGN
+  max_outer_folds: 1
+  run_development_folds: true
+regime:
+  kinds:
+  - hmm
+  k_grid:
+  - 2
+  - 3
+  transition_penalty_grid:
+  - 0.01
+  - 0.1
+  - 1.0
+  emission: student
+  initialization_days: 365
+  max_iter: 120
+  n_init:
+    gmm: 2
+    hmm: 3
+    nhhmm: 2
+models:
+  representation_ablation:
+    enabled: false
+  elasticnet:
+    enabled: true
+    C_grid:
+    - 0.01
+    - 0.1
+    - 1.0
+    - 10.0
+    - 100.0
+    l1_ratio_grid:
+    - 0.0
+    - 0.25
+    - 0.5
+    - 0.75
+    - 1.0
+  partial_pool:
+    enabled: false
+    regime_kinds:
+    - nhhmm
+    lambda_grid:
+    - 0.0001
+    - 0.001
+    - 0.01
+    l1_ratio_grid:
+    - 0.0
+    - 0.5
+    - 1.0
+    gamma_grid:
+    - 2.0
+    - 5.0
+    - 10.0
+  lightgbm:
+    enabled: false
+    n_trials: 24
+    search_space:
+      learning_rate:
+      - 0.01
+      - 0.03
+      - 0.05
+      num_leaves:
+      - 7
+      - 15
+      - 31
+      min_child_samples:
+      - 50
+      - 100
+      - 200
+      feature_fraction:
+      - 0.7
+      - 1.0
+      bagging_fraction:
+      - 0.7
+      - 1.0
+      bagging_freq:
+      - 1
+      reg_alpha:
+      - 0.0
+      - 0.1
+      - 1.0
+      reg_lambda:
+      - 0.0
+      - 0.1
+      - 1.0
+  lstm:
+    enabled: false
+    sequence_length: 42
+    hidden_size: 32
+    dropout: 0.1
+    learning_rate_grid:
+    - 0.0001
+    - 0.0003
+    - 0.001
+    batch_size: 128
+    max_epochs: 50
+    patience: 7
+    regime_kinds:
+    - nhhmm
+statistics:
+  bootstrap_replicates: 300
+  expected_block: 42
+  sensitivity_blocks:
+  - 18
+  - 126
+economic:
+  costs_bps:
+  - 5
+  - 10
+  - 20
+  tau_grid:
+  - 0.0
+  - 0.025
+  - 0.05
+  - 0.075
+  - 0.1
+execution:
+  resume: true
+  overwrite: false

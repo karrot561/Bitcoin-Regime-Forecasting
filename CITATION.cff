@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or its archived outputs, please cite this repository and the accompanying paper."
+title: "Bitcoin Regime Forecasting"
+type: software
+authors:
+  - family-names: "Lee"
+    given-names: "Jian"
+    affiliation: "The Harbour School"
+version: 1.1.0
+date-released: 2026-08-02
+license: MIT
+keywords:
+  - Bitcoin
+  - cryptocurrency forecasting
+  - hidden Markov model
+  - regime switching
+  - machine learning
+  - time-series evaluation
